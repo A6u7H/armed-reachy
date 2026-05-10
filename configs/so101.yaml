@@ -1,0 +1,22 @@
+robot:
+  type: so101_follower
+  port: /dev/ttyACM0
+  id: so101_follower
+
+teleop:
+  type: so101_leader
+  port: /dev/ttyACM1
+  id: so101_leader
+
+dataset:
+  repo_id: your-hf-user/so101-task
+  single_task: Pick up the object and place it in the target area.
+  num_episodes: 10
+  push_to_hub: false
+
+policy:
+  type: act
+  output_dir: outputs/train/act_so101
+  job_name: act_so101
+  device: cuda
+  wandb_enable: false

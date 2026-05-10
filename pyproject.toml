@@ -1,0 +1,37 @@
+[project]
+name = "reachy-bot"
+version = "0.1.0"
+description = "Workspace for coordinating Reachy Mini and a LeRobot SO-101 arm"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "lerobot[feetech]>=0.5.1",
+    "pyyaml>=6.0.2",
+    "reachy-mini>=1.7.1",
+]
+
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project.optional-dependencies]
+training = [
+    "wandb>=0.17",
+]
+realsense = [
+    "lerobot[intelrealsense]>=0.5.1",
+]
+
+[project.scripts]
+reachy-bot = "reachy_bot.cli:main"
+reachy-bot-combined = "reachy_bot.orchestrator:main"
+reachy-bot-reachy = "reachy_bot.reachy.listener:main"
+reachy-bot-so101 = "reachy_bot.so101.commands:main"
+reachy-bot-record = "reachy_bot.so101.datasets:record_main"
+reachy-bot-train = "reachy_bot.so101.datasets:train_main"
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]
