@@ -1,5 +1,15 @@
 reachy:
   name: reachy-mini
+  connection:
+    robot_name: reachy_mini
+    host: reachy-mini.local
+    port: 8000
+    connection_mode: auto
+    spawn_daemon: false
+    use_sim: false
+    timeout: 5.0
+    automatic_body_yaw: true
+    media_backend: no_media
   command_source: keyboard
   camera:
     enabled: true

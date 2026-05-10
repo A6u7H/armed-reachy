@@ -26,6 +26,7 @@ realsense = [
 reachy-bot = "reachy_bot.cli:main"
 reachy-bot-combined = "reachy_bot.orchestrator:main"
 reachy-bot-reachy = "reachy_bot.reachy.listener:main"
+reachy-bot-reachy-arm = "reachy_bot.teleop.reachy_to_so101:main"
 reachy-bot-so101 = "reachy_bot.so101.commands:main"
 reachy-bot-record = "reachy_bot.so101.datasets:record_main"
 reachy-bot-train = "reachy_bot.so101.datasets:train_main"

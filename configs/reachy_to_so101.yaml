@@ -1,0 +1,55 @@
+control:
+  fps: 20
+  print_every_s: 0.5
+  smoothing_alpha: 0.25
+  calibrate_robot: true
+
+# SO-101 uses LeRobot normalized units when robot.use_degrees is false.
+# Keep these output ranges small until the physical direction of each joint is verified.
+joints:
+  shoulder_pan.pos:
+    source: head_yaw_deg
+    input_min: -35
+    input_max: 35
+    output_min: -45
+    output_max: 45
+    deadband: 2
+
+  shoulder_lift.pos:
+    source: head_pitch_deg
+    input_min: -25
+    input_max: 25
+    output_min: 30
+    output_max: -30
+    deadband: 1.5
+
+  elbow_flex.pos:
+    source: head_roll_deg
+    input_min: -25
+    input_max: 25
+    output_min: -30
+    output_max: 30
+    deadband: 1.5
+
+  wrist_flex.pos:
+    source: antenna_right_deg
+    input_min: -45
+    input_max: 45
+    output_min: -35
+    output_max: 35
+    deadband: 2
+
+  wrist_roll.pos:
+    source: antenna_left_deg
+    input_min: -45
+    input_max: 45
+    output_min: -35
+    output_max: 35
+    deadband: 2
+
+  gripper.pos:
+    source: antenna_spread_deg
+    input_min: 0
+    input_max: 70
+    output_min: 20
+    output_max: 80

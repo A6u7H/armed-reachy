@@ -12,18 +12,27 @@ def _bool(value: bool) -> str:
     return "true" if value else "false"
 
 
+def _format_value(value: Any) -> str:
+    if isinstance(value, bool):
+        return _bool(value)
+    return str(value)
+
+
 def _setting(prefix: str, data: dict[str, Any], key: str) -> str:
-    value = data[key]
-    return f"--{prefix}.{key}={value}"
+    return f"--{prefix}.{key}={_format_value(data[key])}"
 
 
 def _robot_args(config: dict[str, Any]) -> list[str]:
     robot = config["robot"]
-    return [
+    args = [
         _setting("robot", robot, "type"),
         _setting("robot", robot, "port"),
         _setting("robot", robot, "id"),
     ]
+    for key in ("use_degrees", "max_relative_target", "disable_torque_on_disconnect"):
+        if key in robot and robot[key] is not None:
+            args.append(_setting("robot", robot, key))
+    return args
 
 
 def _teleop_args(config: dict[str, Any]) -> list[str]:

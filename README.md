@@ -49,4 +49,11 @@ Run the combined coordinator:
 uv run reachy-bot combined --camera-profile both_cameras --execute
 ```
 
+Use Reachy Mini movement to directly control SO-101:
+
+```bash
+uv run reachy-bot reachy-arm
+uv run reachy-bot reachy-arm --execute
+```
+
 Commands are dry-run by default and print the LeRobot command they would run. Add `--execute` when the hardware is connected and ready.

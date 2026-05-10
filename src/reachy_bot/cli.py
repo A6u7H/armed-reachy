@@ -3,6 +3,7 @@ import argparse
 from reachy_bot.orchestrator import run_combined
 from reachy_bot.reachy.listener import run_reachy
 from reachy_bot.so101.commands import run_operation
+from reachy_bot.teleop.reachy_to_so101 import run_reachy_to_so101
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -38,6 +39,13 @@ def build_parser() -> argparse.ArgumentParser:
     combined.add_argument("--camera-profile", default="both_cameras")
     combined.add_argument("--execute", action="store_true")
 
+    reachy_arm = subparsers.add_parser("reachy-arm", help="Use Reachy Mini movement to control SO-101")
+    reachy_arm.add_argument("--reachy-config", default="configs/reachy.yaml")
+    reachy_arm.add_argument("--so101-config", default="configs/so101.yaml")
+    reachy_arm.add_argument("--mapping-config", default="configs/reachy_to_so101.yaml")
+    reachy_arm.add_argument("--duration-s", type=float, default=None)
+    reachy_arm.add_argument("--execute", action="store_true")
+
     return parser
 
 
@@ -63,6 +71,16 @@ def main(argv: list[str] | None = None) -> None:
             so101_config_path=args.so101_config,
             camera_profile=args.camera_profile,
             dry_run=not args.execute,
+        )
+        return
+
+    if args.command == "reachy-arm":
+        run_reachy_to_so101(
+            reachy_config_path=args.reachy_config,
+            so101_config_path=args.so101_config,
+            mapping_config_path=args.mapping_config,
+            dry_run=not args.execute,
+            duration_s=args.duration_s,
         )
         return
 
